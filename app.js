@@ -5,7 +5,7 @@
 
   const tekst = (id, cvet) => {
     const m = MODELI[id];
-    return `Здравствуйте! Хочу заказать: ${m.imya}` + (m.razmer ? `, ${m.razmer}` : "") + (cvet ? `, расцветка «${cvet}»` : "")
+    return `Хочу заказать: ${m.imya}` + (m.razmer ? `, ${m.razmer}` : "") + (cvet ? `, расцветка «${cvet}»` : "")
       + (m.cena ? `. Цена ${som(m.cena)}` : ". Подскажите цену") + ".";
   };
   const ssylka = t => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}` : `https://ig.me/m/${INSTAGRAM}`;
@@ -19,7 +19,7 @@
     document.getElementById("foto-anatom").classList.toggle("bolshe", vybor.razmer === "komfort");
     for (const a of $("[data-zakaz]")) {
       const r = a.dataset.zakaz, id = r === "anatom" ? vybor.razmer : r;
-      a.href = ssylka(id ? tekst(id, vybor.cvet[r]) : "Здравствуйте! Помогите, пожалуйста, выбрать подушку.");
+      a.href = ssylka(id ? tekst(id, vybor.cvet[r]) : "Помогите выбрать подушку, не могу разобраться.");
       a.target = "_blank";
       a.rel = "noopener";
       if (r) a.textContent = vybor.cvet[r] ? `Заказать «${vybor.cvet[r]}»` : "Заказать в " + (WHATSAPP ? "WhatsApp" : "Директ");
@@ -40,7 +40,11 @@
       b.onclick = () => {
         const cvet = vybor.cvet[razdel] = vybor.cvet[razdel] === c.imya ? null : c.imya; // второе нажатие снимает выбор
         for (const x of $("button", box)) x.setAttribute("aria-pressed", String(x === b && !!cvet));
-        glavnoe.src = cvet ? "foto/" + c.fajl : iznachalno;
+        const nuzhno = glavnoe.dataset.nuzhno = cvet ? "foto/" + c.fajl : iznachalno;
+        if (cvet) glavnoe.src = "foto/malo/" + c.fajl; // маленькое уже загружено — цвет меняется сразу, чёткое подставится следом
+        const krupno = new Image();
+        krupno.onload = () => { if (glavnoe.dataset.nuzhno === nuzhno) glavnoe.src = nuzhno; };
+        krupno.src = nuzhno;
         glavnoe.alt = cvet ? `${MODELI[razdel === "anatom" ? vybor.razmer : razdel].imya}, расцветка «${cvet}»` : opisanie;
         obnovit();
       };

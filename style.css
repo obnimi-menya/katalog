@@ -30,7 +30,7 @@ section{padding:clamp(72px,10vw,152px) var(--pole)}
 .oblozhka>div:first-child{align-self:center;padding:56px clamp(20px,2.4vw,48px) 56px var(--pole)}
 .oblozhka p{margin-top:26px;max-width:26em;font-size:17px}
 .foto{overflow:hidden;position:relative}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:priblizhenie 2.6s var(--plavno)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:priblizhenie 1.4s var(--plavno)}
 @keyframes priblizhenie{from{transform:scale(1.08)}}
 
 .knopka{display:flex;justify-content:center;align-items:center;min-height:60px;margin-top:32px;padding:14px 44px;background:var(--sinij);color:#fff;font-weight:500;font-size:15px;text-decoration:none;text-align:center;width:fit-content;transition:background .3s,color .3s}
@@ -40,7 +40,7 @@ section{padding:clamp(72px,10vw,152px) var(--pole)}
 
 .polka{margin-top:clamp(36px,4.6vw,68px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}
 .polka a{position:relative;display:grid;grid-template-rows:clamp(230px,28vw,400px) 1fr auto;justify-items:center;text-align:center;padding:clamp(28px,3vw,48px) 16px clamp(24px,2.4vw,36px);background:var(--rumyanec);text-decoration:none}
-.polka img{height:100%;width:78%;object-fit:contain;filter:drop-shadow(0 18px 18px #02305a24);transition:transform .7s var(--plavno)}
+.polka img{height:100%;width:78%;object-fit:contain;filter:drop-shadow(0 18px 18px #02305a24);transition:transform .45s var(--plavno)}
 .polka .menshe{padding-top:10%} /* стандартная ниже увеличенной: 135 и 150 см */
 .polka a:hover img,.polka a:active img{transform:translateY(-14px) scale(1.03)}
 .polka b{font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.1;margin-top:28px;text-wrap:balance}
@@ -54,7 +54,7 @@ em{font-style:normal;font-size:13px;font-weight:500;line-height:1;background:var
 .tovar>.kartina{position:sticky;top:112px}
 .tovar h2+p,.forma h2+p{margin-top:22px;font-size:17px}
 .kartina{position:relative;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:clamp(420px,54vw,720px);background:var(--rumyanec)}
-.pod{max-width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 22px 22px #02305a29);transition:height .7s var(--plavno),transform .7s var(--plavno)}
+.pod{max-width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 22px 22px #02305a29);transition:height .45s var(--plavno),transform .45s var(--plavno)}
 .kartina:hover .pod{transform:translateY(-12px)}
 #foto-anatom{height:75%}#foto-anatom.bolshe{height:83%}
 .temno .kartina{background:#0a3f70}
@@ -132,7 +132,7 @@ footer a{padding:10px 0;font-size:14px}
 
 @media(min-width:821px){.premium .knopka{position:static}}
 /* разделы мягко проявляются при прокрутке, где браузер это умеет */
-@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:821px){
   h2,.polka a,article,.tovar>.kartina{animation:vshod linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
   @keyframes vshod{from{opacity:0;translate:0 36px}}
 }}
@@ -144,6 +144,7 @@ footer a{padding:10px 0;font-size:14px}
   .svyaz{margin-left:auto;padding:9px 16px}
   html{scroll-padding-top:112px}
   .oblozhka,.tovar,.forma,.vnutri,.tri{grid-template-columns:minmax(0,1fr)}
+  .polka img,.pod{filter:none!important} /* тени тормозят прокрутку на телефоне */
   .oblozhka{min-height:0}
   .oblozhka .foto{order:-1;height:min(100vw,52svh)}
   .oblozhka>div:first-child{padding:36px 20px 52px}
