@@ -5,8 +5,8 @@
 
   const tekst = (id, cvet) => {
     const m = MODELI[id];
-    return `Хочу заказать: ${m.imya}` + (m.razmer ? `, ${m.razmer}` : "") + (cvet ? `, расцветка «${cvet}»` : "")
-      + (m.cena ? `. Цена ${som(m.cena)}` : ". Подскажите цену") + ".";
+    const razmer = m.razmer ? " " + m.razmer.replace(" × ", "/").replace(" см", "") : "";
+    return `Хочу заказать ${m.zakaz}${razmer}` + (cvet ? `, расцветка «${cvet}»` : "");
   };
   const ssylka = t => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}` : `https://ig.me/m/${INSTAGRAM}`;
 
